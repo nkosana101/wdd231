@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discover Riverbend | Riverbend Chamber of Commerce</title>
+  <meta name="description"
+        content="Discover eight places to visit in the Riverbend area, from parks and trails to markets, galleries, and the historic train depot.">
+  <meta name="author" content="Your Name">
+
+  <!-- Existing chamber styles -->
+  <link rel="stylesheet" href="styles/normalize.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/larger.css">
+  <!-- Discover-page additions (can be merged into base.css instead) -->
+  <link rel="stylesheet" href="styles/discover.css">
+
+  <!-- Module script so the JSON data can be imported -->
+  <script type="module" src="scripts/discover.js"></script>
+</head>
+<body>
+
+  <header>
+    <a class="brand" href="index.html">
+      <img src="images/logo.webp" alt="Riverbend Chamber of Commerce logo" width="48" height="48">
+      <span>Riverbend Chamber of Commerce</span>
+    </a>
+    <button id="menu" aria-label="Open navigation menu" aria-expanded="false">&#9776;</button>
+  </header>
+
+  <nav id="primary-nav" aria-label="Primary">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="directory.html">Directory</a></li>
+      <li><a href="join.html">Join</a></li>
+      <li><a href="discover.html" aria-current="page">Discover</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <h1>Discover Riverbend</h1>
+    <p class="intro">
+      Eight places worth a visit — whether you are considering a move to the area,
+      planning a weekend trip, or looking for a new favorite spot in town.
+    </p>
+
+    <!-- Visitor message + 8 cards are laid out with named grid areas -->
+    <div class="discover-grid" id="discover-grid">
+
+      <section class="visitor-card" aria-label="Visitor information">
+        <p id="visitor-message">Loading visitor information&hellip;</p>
+      </section>
+
+      <!-- The eight <article class="card"> elements are injected here by discover.js -->
+      <noscript>
+        <p class="no-js">
+          This page uses JavaScript to display local places of interest.
+          Please enable JavaScript to view the Discover page.
+        </p>
+      </noscript>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="year"></span> Riverbend Chamber of Commerce</p>
+    <p>123 Chamber Way, Riverbend, ST 00000 &middot; (555) 555-0100</p>
+    <p><a href="attributions.html">Attributions</a></p>
+  </footer>
+
+</body>
+</html>
