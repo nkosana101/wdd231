@@ -1,81 +1,100 @@
-// scripts/discover.js
-import { items } from "../data/discover.mjs";
 
-/* ------------------------------------------------------------------
-   1. Build the eight cards from the imported data
-   Each card gets a grid-area name (c1 … c8) so CSS can place it
-   differently at each breakpoint.
------------------------------------------------------------------- */
-const grid = document.querySelector("#discover-grid");
+import { attractions } from "../data/discover.mjs";
 
-function createCard(item, index) {
-  const card = document.createElement("article");
-  card.className = "card";
-  card.style.gridArea = `c${index + 1}`;   // matches grid-template-areas
+// Generate the eight attraction cards
+const discoverGrid = document.querySelector("#discover-grid");
 
-  const title = document.createElement("h2");
-  title.textContent = item.name;
+function displayAttractions() {
+    attractions.forEach((place, index) => {
+        const card = document.createElement("article");
 
-  const figure = document.createElement("figure");
-  const img = document.createElement("img");
-  img.src = item.image;
-  img.alt = item.alt;
-  img.width = 300;
-  img.height = 200;
-  img.loading = "lazy";
-  img.decoding = "async";
-  figure.appendChild(img);
+        card.classList.add("card", `c${index + 1}`);
 
-  const address = document.createElement("address");
-  address.textContent = item.address;
+        const heading = document.createElement("h2");
+        heading.textContent = place.name;
 
-  const description = document.createElement("p");
-  description.textContent = item.description;
+        const figure = document.createElement("figure");
 
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = "learn-more";
-  button.textContent = "Learn more";
+        const image = document.createElement("img");
+        image.src = place.image;
+        image.alt = `Photo of ${place.name} in Benoni`;
+        image.width = 300;
+        image.height = 200;
+        image.loading = "lazy";
 
-  card.append(title, figure, address, description, button);
-  return card;
+        figure.appendChild(image);
+
+        const address = document.createElement("address");
+        address.textContent = place.address;
+
+        const description = document.createElement("p");
+        description.textContent = place.description;
+
+        const moreInfo = document.createElement("p");
+        moreInfo.classList.add("more-info");
+        moreInfo.textContent = place.moreInfo;
+        moreInfo.hidden = true;
+
+        const button = document.createElement("button");
+        button.textContent = "Learn More";
+        button.classList.add("learn-more");
+        button.type = "button";
+        button.setAttribute("aria-expanded", "false");
+
+        button.addEventListener("click", () => {
+            const expanded = button.getAttribute("aria-expanded") === "true";
+
+            button.setAttribute("aria-expanded", String(!expanded));
+            moreInfo.hidden = expanded;
+            button.textContent = expanded ? "Learn More" : "Show Less";
+        });
+
+        card.append(
+            heading,
+            figure,
+            address,
+            description,
+            moreInfo,
+            button
+        );
+
+        discoverGrid.appendChild(card);
+    });
 }
 
-const fragment = document.createDocumentFragment();
-items.forEach((item, index) => fragment.appendChild(createCard(item, index)));
-grid.appendChild(fragment);
+displayAttractions();
 
-/* ------------------------------------------------------------------
-   2. Visitor message using localStorage
------------------------------------------------------------------- */
-const MESSAGE_KEY = "riverbendDiscoverLastVisit";
-const MS_PER_DAY = 1000 * 60 * 60 * 24;
+// Visitor tracking using localStorage
+function displayVisitMessage() {
+    const message = document.querySelector("#visitor-message");
+    const storageKey = "benoniDiscoverLastVisit";
 
-const messageEl = document.querySelector("#visitor-message");
-const stored = localStorage.getItem(MESSAGE_KEY);
-const now = Date.now();
+    const currentVisit = Date.now();
+    const previousVisit = localStorage.getItem(storageKey);
 
-let message;
+    if (!previousVisit || !Number.isFinite(Number(previousVisit))) {
+        message.textContent =
+            "Welcome! Let us know if you have any questions.";
+    } else {
+        const difference = currentVisit - Number(previousVisit);
+        const oneDay = 24 * 60 * 60 * 1000;
 
-if (stored === null) {
-  // First visit ever
-  message = "Welcome! Let us know if you have any questions.";
-} else {
-  const lastVisit = Number(stored);
-  const days = Math.floor((now - lastVisit) / MS_PER_DAY);
+        if (difference < oneDay) {
+            message.textContent = "Back so soon! Awesome!";
+        } else {
+            const days = Math.floor(difference / oneDay);
+            const dayWord = days === 1 ? "day" : "days";
 
-  if (days < 1) {
-    message = "Back so soon! Awesome!";
-  } else {
-    message = `You last visited ${days} ${days === 1 ? "day" : "days"} ago.`;
-  }
+            message.textContent =
+                `You last visited ${days} ${dayWord} ago.`;
+        }
+    }
+
+    localStorage.setItem(storageKey, currentVisit);
 }
 
-messageEl.textContent = message;
-localStorage.setItem(MESSAGE_KEY, now);
+displayVisitMessage();
 
-/* ------------------------------------------------------------------
-   3. Footer year (if your site script does not already handle it)
------------------------------------------------------------------- */
-const yearEl = document.querySelector("#year");
-if (yearEl) yearEl.textContent = new Date().getFullYear();
+// Update footer year
+document.querySelector("#year").textContent =
+    new Date().getFullYear();

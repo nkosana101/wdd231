@@ -1,191 +1,204 @@
 /* =========================================================
-   Discover page — named grid areas for three layouts
-   Assumes your chamber CSS defines --primary, --accent, etc.
-   Fallback values are provided so the page still looks right.
+   discover.css — Discover Benoni
+   Loaded after normalize.css, base.css and larger.css,
+   so it only needs to handle what is unique to this page.
    ========================================================= */
 
-/* ---------- Small screens: 320px – 640px ----------
-   Single column, visitor message first, then cards 1–8. */
+/* ---------- Page-level tokens (tweak to match your brand) ---------- */
+:root {
+  --discover-accent: #1d4e89;
+  --discover-accent-dark: #163a66;
+  --discover-text: #1f2933;
+  --discover-text-muted: #5b6b7b;
+  --discover-card-bg: #ffffff;
+  --discover-card-border: #e2e6ea;
+  --discover-surface-alt: #f4f7fa;
+  --discover-radius: 0.75rem;
+  --discover-shadow: 0 2px 6px rgba(16, 24, 40, 0.08);
+  --discover-shadow-hover: 0 12px 26px rgba(16, 24, 40, 0.16);
+  --discover-gap: clamp(1rem, 2.5vw, 1.75rem);
+}
+
+/* ---------- Intro text ---------- */
+main > h1 {
+  margin-bottom: 0.25rem;
+  text-align: center;
+}
+
+main > .intro {
+  max-width: 62ch;
+  margin: 0 auto 2rem;
+  text-align: center;
+  color: var(--discover-text-muted);
+  line-height: 1.6;
+  text-wrap: balance;
+}
+
+/* ---------- The grid ---------- */
 .discover-grid {
   display: grid;
-  gap: 1rem;
-  padding: 1rem;
-  max-width: 1200px;
-  margin: 0 auto;
-
+  gap: var(--discover-gap);
+  /* Mobile: one column. Grows automatically as space allows. */
   grid-template-columns: 1fr;
-  grid-template-areas:
-    "visitor"
-    "c1"
-    "c2"
-    "c3"
-    "c4"
-    "c5"
-    "c6"
-    "c7"
-    "c8";
 }
 
-/* ---------- Medium screens: 641px – 1024px ----------
-   Two columns with featured cards spanning both columns.
-   The arrangement changes, not just the column count. */
-@media (min-width: 641px) {
-  .discover-grid {
-    grid-template-columns: repeat(2, 1fr);
-    grid-template-areas:
-      "visitor visitor"
-      "c1      c1"
-      "c2      c3"
-      "c4      c5"
-      "c6      c7"
-      "c8      c8";
-  }
-}
-
-/* ---------- Large screens: 1025px and above ----------
-   Three-column mosaic with spanning cards at different rows. */
-@media (min-width: 1025px) {
-  .discover-grid {
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-areas:
-      "visitor visitor visitor"
-      "c1      c2      c3"
-      "c4      c4      c5"
-      "c6      c7      c7"
-      "c8      c8      c8";
-  }
-}
-
-/* ---------- Visitor message card ---------- */
+/* ---------- Visitor information panel ---------- */
 .visitor-card {
-  grid-area: visitor;
-  background-color: var(--surface-alt, #f5f1e3);
-  border-left: 6px solid var(--accent, #c96a4b);
-  border-radius: 8px;
-  padding: 0.85rem 1rem;
+  grid-column: 1 / -1;                 /* always full width */
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: var(--discover-surface-alt);
+  border: 1px solid var(--discover-card-border);
+  border-left: 5px solid var(--discover-accent);
+  border-radius: var(--discover-radius);
 }
 
-.visitor-card p {
+#visitor-message {
   margin: 0;
-  font-weight: 600;
-  color: var(--text-dark, #1f2a24);
+  font-size: 0.975rem;
+  line-height: 1.5;
+  color: var(--discover-text);
 }
 
-/* ---------- Cards ---------- */
-.card {
+/* Optional: style the "new visitor" vs "returning visitor" states
+   by adding a class in discover.js, e.g. el.classList.add('is-new') */
+#visitor-message.is-new {
+  font-weight: 600;
+}
+
+/* ---------- Place cards ---------- */
+/* The JS injects <section class="card"> elements — these rules
+   also apply if you simply render plain <section> children. */
+.discover-grid > section:not(.visitor-card) {
   display: flex;
   flex-direction: column;
-  background-color: #fff;
-  border-top: 4px solid var(--primary, #2e5e3a);
-  border-radius: 8px;
   overflow: hidden;
-  box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+  background: var(--discover-card-bg);
+  border: 1px solid var(--discover-card-border);
+  border-radius: var(--discover-radius);
+  box-shadow: var(--discover-shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.card h2 {
-  margin: 0;
-  padding: 0.75rem 1rem 0.35rem;
-  font-size: 1.05rem;
-  line-height: 1.3;
-  color: var(--primary, #2e5e3a);
+.discover-grid > section:not(.visitor-card):hover,
+.discover-grid > section:not(.visitor-card):focus-within {
+  transform: translateY(-4px);
+  box-shadow: var(--discover-shadow-hover);
 }
 
-.card figure {
-  margin: 0;
-}
-
-.card img {
+/* Images: consistent aspect ratio so the grid stays tidy */
+.discover-grid > section:not(.visitor-card) img {
   display: block;
   width: 100%;
-  height: 200px;          /* ~300 x 200 source images */
+  height: 200px;
   object-fit: cover;
+  background: var(--discover-surface-alt);
 }
 
-.card address {
+/* Card content */
+.discover-grid > section:not(.visitor-card) h2 {
+  margin: 0;
+  padding: 1rem 1.25rem 0.25rem;
+  font-size: 1.15rem;
+  line-height: 1.3;
+  color: var(--discover-accent-dark);
+}
+
+.discover-grid > section:not(.visitor-card) address {
+  padding: 0 1.25rem 0.5rem;
   font-style: normal;
   font-size: 0.85rem;
-  padding: 0.5rem 1rem 0;
-  color: var(--text-dark, #1f2a24);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--discover-text-muted);
 }
 
-.card p {
-  flex: 1;
+.discover-grid > section:not(.visitor-card) p {
+  flex: 1;                             /* pushes the button to the bottom */
   margin: 0;
-  padding: 0.5rem 1rem;
+  padding: 0 1.25rem 1.25rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--discover-text);
+}
+
+/* Button (works for <button> or <a class="button">) */
+.discover-grid > section:not(.visitor-card) button,
+.discover-grid > section:not(.visitor-card) .button {
+  align-self: flex-start;
+  margin: 0 1.25rem 1.25rem;
+  padding: 0.6rem 1.1rem;
+  font: inherit;
   font-size: 0.9rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--discover-accent);
+  border: 0;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.discover-grid > section:not(.visitor-card) button:hover,
+.discover-grid > section:not(.visitor-card) .button:hover {
+  background: var(--discover-accent-dark);
+}
+
+.discover-grid > section:not(.visitor-card) button:focus-visible,
+.discover-grid > section:not(.visitor-card) .button:focus-visible {
+  outline: 3px solid var(--discover-accent);
+  outline-offset: 3px;
+}
+
+/* ---------- No-JS fallback ---------- */
+.no-js {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 1.25rem;
+  background: #fff4e5;
+  border: 1px solid #f0c48a;
+  border-left: 5px solid #d98324;
+  border-radius: var(--discover-radius);
+  color: #6b4a12;
   line-height: 1.5;
 }
 
-.card .learn-more {
-  align-self: flex-start;
-  margin: 0 1rem 1rem;
-  padding: 0.5rem 1rem;
-  font: inherit;
-  font-weight: 600;
-  color: #fff;
-  background-color: var(--primary, #2e5e3a);
-  border: 2px solid var(--primary, #2e5e3a);
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-.card .learn-more:hover,
-.card .learn-more:focus-visible {
-  background-color: var(--accent, #c96a4b);
-  border-color: var(--accent, #c96a4b);
-  color: #fff;
-}
-
-/* Visible keyboard focus */
-.card .learn-more:focus-visible,
-.card img:focus-visible {
-  outline: 3px solid var(--accent, #c96a4b);
-  outline-offset: 2px;
-}
-
-/* ---------- Image hover effect: medium and large only ----------
-   Not applied on mobile (default small-screen styles have no hover). */
-@media (min-width: 641px) {
-  .card {
-    transition: transform 0.35s ease, box-shadow 0.35s ease;
-  }
-
-  .card figure {
-    overflow: hidden;
-  }
-
-  .card img {
-    transition: transform 0.35s ease, filter 0.35s ease;
-  }
-
-  .card:hover,
-  .card:focus-within {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 20px rgb(0 0 0 / 0.18);
-  }
-
-  .card:hover img,
-  .card:focus-within img {
-    transform: scale(1.08);
-    filter: brightness(1.06) saturate(1.15);
+/* ---------- Responsive breakpoints ---------- */
+@media (min-width: 600px) {
+  .discover-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
-/* Respect reduced-motion preferences */
+@media (min-width: 900px) {
+  .discover-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .discover-grid > section:not(.visitor-card) img {
+    height: 220px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .discover-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ---------- Accessibility: respect reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .card,
-  .card img {
+  .discover-grid > section:not(.visitor-card),
+  .discover-grid > section:not(.visitor-card) button,
+  .discover-grid > section:not(.visitor-card) .button {
     transition: none;
   }
 
-  .card:hover,
-  .card:focus-within {
+  .discover-grid > section:not(.visitor-card):hover,
+  .discover-grid > section:not(.visitor-card):focus-within {
     transform: none;
-  }
-
-  .card:hover img,
-  .card:focus-within img {
-    transform: none;
-    filter: none;
   }
 }
