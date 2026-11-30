@@ -1,10 +1,4 @@
-/* =========================================================
-   discover.css — Discover Benoni
-   Loaded after normalize.css, base.css and larger.css,
-   so it only needs to handle what is unique to this page.
-   ========================================================= */
-
-/* ---------- Page-level tokens (tweak to match your brand) ---------- */
+           Discover Benoni styles page
 :root {
   --discover-accent: #1d4e89;
   --discover-accent-dark: #163a66;
@@ -19,7 +13,6 @@
   --discover-gap: clamp(1rem, 2.5vw, 1.75rem);
 }
 
-/* ---------- Intro text ---------- */
 main > h1 {
   margin-bottom: 0.25rem;
   text-align: center;
@@ -34,17 +27,17 @@ main > .intro {
   text-wrap: balance;
 }
 
-/* ---------- The grid ---------- */
+
 .discover-grid {
   display: grid;
   gap: var(--discover-gap);
-  /* Mobile: one column. Grows automatically as space allows. */
+
   grid-template-columns: 1fr;
 }
 
-/* ---------- Visitor information panel ---------- */
+
 .visitor-card {
-  grid-column: 1 / -1;                 /* always full width */
+  grid-column: 1 / -1;                
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -62,15 +55,11 @@ main > .intro {
   color: var(--discover-text);
 }
 
-/* Optional: style the "new visitor" vs "returning visitor" states
-   by adding a class in discover.js, e.g. el.classList.add('is-new') */
 #visitor-message.is-new {
   font-weight: 600;
 }
 
-/* ---------- Place cards ---------- */
-/* The JS injects <section class="card"> elements — these rules
-   also apply if you simply render plain <section> children. */
+
 .discover-grid > section:not(.visitor-card) {
   display: flex;
   flex-direction: column;
@@ -88,7 +77,6 @@ main > .intro {
   box-shadow: var(--discover-shadow-hover);
 }
 
-/* Images: consistent aspect ratio so the grid stays tidy */
 .discover-grid > section:not(.visitor-card) img {
   display: block;
   width: 100%;
@@ -97,7 +85,6 @@ main > .intro {
   background: var(--discover-surface-alt);
 }
 
-/* Card content */
 .discover-grid > section:not(.visitor-card) h2 {
   margin: 0;
   padding: 1rem 1.25rem 0.25rem;
@@ -116,7 +103,7 @@ main > .intro {
 }
 
 .discover-grid > section:not(.visitor-card) p {
-  flex: 1;                             /* pushes the button to the bottom */
+  flex: 1;                             
   margin: 0;
   padding: 0 1.25rem 1.25rem;
   font-size: 0.95rem;
@@ -124,7 +111,6 @@ main > .intro {
   color: var(--discover-text);
 }
 
-/* Button (works for <button> or <a class="button">) */
 .discover-grid > section:not(.visitor-card) button,
 .discover-grid > section:not(.visitor-card) .button {
   align-self: flex-start;
@@ -153,7 +139,6 @@ main > .intro {
   outline-offset: 3px;
 }
 
-/* ---------- No-JS fallback ---------- */
 .no-js {
   grid-column: 1 / -1;
   margin: 0;
@@ -166,7 +151,6 @@ main > .intro {
   line-height: 1.5;
 }
 
-/* ---------- Responsive breakpoints ---------- */
 @media (min-width: 600px) {
   .discover-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -189,7 +173,6 @@ main > .intro {
   }
 }
 
-/* ---------- Accessibility: respect reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   .discover-grid > section:not(.visitor-card),
   .discover-grid > section:not(.visitor-card) button,
