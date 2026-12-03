@@ -40,7 +40,7 @@ img {
   border: 0;
 }
 
-/* HEADER & NAVIGATION */
+
 header {
   background: var(--primary);
   color: #fff;
@@ -105,7 +105,7 @@ header {
   font-weight: 700;
 }
 
-/* MAIN CONTENT */
+
 main {
   max-width: 1100px;
   margin: 30px auto;
@@ -183,7 +183,6 @@ h1 {
 .membership.silver { color: #708090; }
 .membership.member { color: var(--muted); }
 
-/* MEMBER CARDS (List View) */
 #members.list .member-card {
   display: grid;
   grid-template-columns: 80px 1fr;
@@ -198,7 +197,7 @@ h1 {
   margin: 0;
 }
 
-/* FOOTER */
+
 footer {
   margin-top: 2rem;
   padding: 1rem;
@@ -221,7 +220,6 @@ footer a {
   margin-top: 0;
 }
 
-/* WEATHER SECTION */
 
 .weather-section {
     padding: 25px;
@@ -263,7 +261,6 @@ footer a {
     border-radius: 10px;
     text-align: center;
 }
-/* ===== Skip link ===== */
 .skip-link {
     position: absolute;
     left: -9999px;
@@ -276,7 +273,6 @@ footer a {
 }
 .skip-link:focus { left: 0; }
 
-/* ===== Hero ===== */
 .hero {
     position: relative;
     width: 100%;
@@ -314,7 +310,6 @@ footer a {
 }
 .cta-button:hover { background-color: #d4940a; }
 
-/* ===== Events ===== */
 .event-card {
     background: #fff;
     border: 1px solid #ddd;
@@ -323,7 +318,6 @@ footer a {
     margin-bottom: 1rem;
 }
 
-/* ===== Weather ===== */
 .weather-current {
     text-align: center;
     padding: 1rem;
@@ -359,7 +353,7 @@ footer a {
 .forecast-temps .min { color: #4a90d9; margin-right: 0.5rem; }
 .forecast-temps .max { color: #d94a4a; font-weight: bold; }
 
-/* ===== Spotlights ===== */
+
 .spotlight-grid {
     display: grid;
     gap: 1.5rem;
@@ -387,5 +381,4 @@ footer a {
 .membership-level.gold   { color: #b8860b; }
 .membership-level.silver { color: #708090; }
 
-/* ===== Errors ===== */
 .error { color: #b00020; font-weight: bold; }
