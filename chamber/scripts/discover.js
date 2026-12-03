@@ -1,7 +1,6 @@
 
 import { attractions } from "../data/discover.mjs";
 
-// Generate the eight attraction cards
 const discoverGrid = document.querySelector("#discover-grid");
 
 function displayAttractions() {
@@ -64,7 +63,7 @@ function displayAttractions() {
 
 displayAttractions();
 
-// Visitor tracking using localStorage
+
 function displayVisitMessage() {
     const message = document.querySelector("#visitor-message");
     const storageKey = "benoniDiscoverLastVisit";
@@ -95,6 +94,5 @@ function displayVisitMessage() {
 
 displayVisitMessage();
 
-// Update footer year
 document.querySelector("#year").textContent =
     new Date().getFullYear();

@@ -1,8 +1,7 @@
 
-/* ==============================
-   BENONI CHAMBER - BASE STYLES
-   Shared website styling
-================================ */
+
+   BENONI CHAMBER 
+   
 
 :root {
   --primary: #123b5d;
@@ -51,10 +50,13 @@ h2 {
 
 p {
   margin-top: 0;
+  margin-bottom: 1rem;
 }
 
 a {
   color: var(--primary);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
 }
 
 a:hover {
@@ -78,7 +80,8 @@ button:focus-visible,
 input:focus-visible,
 textarea:focus-visible {
   outline: 3px solid var(--accent);
-  outline-offset: 3px;
+  outline-offset: 2px;
+  border-radius: 3px;
 }
 
 .wrap {
@@ -86,7 +89,7 @@ textarea:focus-visible {
   margin: 0 auto;
 }
 
-/* Skip link */
+
 
 .skip-link {
   position: absolute;
@@ -103,7 +106,7 @@ textarea:focus-visible {
   top: 1rem;
 }
 
-/* Header */
+
 
 .site-header {
   background: var(--primary-dark);
@@ -159,7 +162,7 @@ textarea:focus-visible {
   font-size: 0.8rem;
 }
 
-/* Navigation */
+
 
 .main-nav {
   display: flex;
@@ -182,7 +185,7 @@ textarea:focus-visible {
   background: var(--accent);
 }
 
-/* Footer */
+
 
 .site-footer {
   margin-top: 3rem;
@@ -226,7 +229,7 @@ textarea:focus-visible {
   margin: 0.35rem 0;
 }
 
-/* Responsive header */
+
 
 @media (max-width: 600px) {
   .header-inner {
@@ -249,7 +252,7 @@ textarea:focus-visible {
   }
 }
 
-/* Respect reduced-motion preferences */
+
 
 @media (prefers-reduced-motion: reduce) {
   html {

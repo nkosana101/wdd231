@@ -1,80 +1,138 @@
-@media (min-width: 700px) {
-  /* Fix the Navigation Menu */
+     Benoni Chamber of Commerce and Industry
+
+@media screen and (min-width: 700px) {
+
+
+  #menu,
   #menuButton {
-    display: none; /* Hide hamburger on desktop */
+    display: none;
   }
 
-  .site-nav {
-    width: auto; /* Reset width */
+  #primary-nav,
+  .site-nav,
+  .main-nav {
+    display: block;
+    width: 100%;
   }
 
+  #primary-nav ul,
   .site-nav ul {
-    display: flex; /* Show links horizontally */
+    display: flex;
     flex-direction: row;
+    justify-content: center;
+    align-items: center;
     gap: 1rem;
-    padding: 0;
+    padding: 0.75rem;
+    margin: 0;
+    list-style: none;
   }
 
-  .site-nav a {
-    border-top: none; /* Remove mobile top borders */
+  #primary-nav a,
+  .site-nav a,
+  .main-nav a {
+    display: inline-block;
+    padding: 0.7rem 1rem;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
   }
 
+  #primary-nav a:hover,
+  #primary-nav a[aria-current="page"],
   .site-nav a:hover,
-  .site-nav a[aria-current="page"] {
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 0.25rem;
+  .site-nav a[aria-current="page"],
+  .main-nav a:hover,
+  .main-nav a.active {
+    background: var(--accent);
+    color: var(--primary-dark);
   }
+}
 
-  /* Fix the Grid Layout */
-  #members.grid {
-    /* This automatically fits as many 260px columns as possible */
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+@media screen and (min-width: 700px) {
+
+  #members.grid,
+  .members-grid {
+    display: grid;
+    grid-template-columns:
+      repeat(auto-fit, minmax(260px, 1fr));
     gap: 20px;
   }
 
-  /* Fix the Footer */
+}
+
+@media screen and (min-width: 640px) {
+
+  .forecast-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .weather-forecast {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+  }
+
+  .forecast-day {
+    flex: 1;
+  }
+
+}
+
+@media screen and (min-width: 700px) {
+
+  .home-page main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    padding: 2rem;
+  }
+
+  .home-page .hero {
+    grid-column: 1 / -1;
+  }
+
+  .home-page .events {
+    grid-column: 1 / 2;
+  }
+
+  .home-page .weather {
+    grid-column: 2 / 3;
+  }
+
+  .home-page .spotlights {
+    grid-column: 1 / -1;
+  }
+
+  .home-page .hero-text h1 {
+    font-size: 2.25rem;
+  }
+
+  .home-page .spotlight-grid {
+    display: grid;
+    grid-template-columns:
+      repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+
+}
+
+@media screen and (min-width: 700px) {
+
   footer {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 1rem;
     text-align: left;
   }
-}
-@media screen and (min-width: 900px) {
-    .members-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
-}
-
-WEATHER DESKTOP LAYOUT 
-
-@media screen and (min-width: 640px) {
-
-    .forecast-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
 
 }
-/* ===== Home-page layout (≥ 35rem) ===== */
-main {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
-    padding: 2rem;
-}
-.hero       { grid-column: 1 / -1; }
-.events     { grid-column: 1 / 2; }
-.weather    { grid-column: 2 / 3; }
-.spotlights { grid-column: 1 / -1; }
 
-.hero-text h1 { font-size: 2.25rem; }
+@media (prefers-reduced-motion: reduce) {
 
-.weather-forecast {
-    flex-direction: row;
-    justify-content: space-around;
-}
-.forecast-day { flex: 1; }
+  html {
+    scroll-behavior: auto;
+  }
 
-.spotlight-grid {
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
 }

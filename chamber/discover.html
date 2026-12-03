@@ -8,24 +8,30 @@
         content="Discover eight places to visit in the Benoni area, from parks and trails to markets, galleries, and the historic train depot.">
   <meta name="author" content="Nkosana Dlamini">
 
+  <link rel="icon" href="images/favicon.ico" type="image/x-icon">
 
   <link rel="stylesheet" href="styles/normalize.css">
-  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/small.css">
   <link rel="stylesheet" href="styles/larger.css">
-
   <link rel="stylesheet" href="styles/discover.css">
 
-
+  <script type="module" src="scripts/main.js"></script>
   <script type="module" src="scripts/discover.js"></script>
 </head>
 <body>
 
+  <a class="skip-link" href="#main">Skip to main content</a>
+
   <header>
     <a class="brand" href="index.html">
-      <img src="images/logo.png" alt="Benoni Chamber of Commerce logo" width="48" height="48">
+      <img src="images/logo.svg" alt="Benoni Chamber of Commerce logo" width="48" height="48">
       <span>Benoni Chamber of Commerce</span>
     </a>
-    <button id="menu" aria-label="Open navigation menu" aria-expanded="false">&#9776;</button>
+    <button id="menu"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="primary-nav">&#9776;</button>
   </header>
 
   <nav id="primary-nav" aria-label="Primary">
@@ -37,34 +43,32 @@
     </ul>
   </nav>
 
-  <main>
+  <main id="main">
     <h1>Discover Benoni</h1>
     <p class="intro">
       Eight places worth a visit — whether you are considering a move to the area,
       planning a weekend trip, or looking for a new favorite spot in town.
     </p>
 
-  
-    <div class="discover-grid" id="discover-grid">
+    <aside class="visitor-card" aria-label="Visitor information">
+      <p id="visitor-message">Loading visitor information…</p>
+    </aside>
 
-      <section class="visitor-card" aria-label="Visitor information">
-        <p id="visitor-message">Loading visitor information&hellip;</p>
-      </section>
+    <div class="discover-grid" id="discover-grid"></div>
 
-    
-      <noscript>
-        <p class="no-js">
-          This page uses JavaScript to display local places of interest.
-          Please enable JavaScript to view the Discover page.
-        </p>
-      </noscript>
-
-    </div>
+    <noscript>
+      <p class="no-js">
+        This page uses JavaScript to display local places of interest.
+        Please enable JavaScript to view the Discover page.
+      </p>
+    </noscript>
   </main>
 
   <footer>
     <p>&copy; <span id="year"></span> Benoni Chamber of Commerce</p>
-    <p>3 Heather Avenue, Benoni, 1501 &middot; (061) 464-5837</p>
+    <address>
+      3 Heather Avenue, Benoni, 1501 &middot; (061) 464-5837
+    </address>
     <p><a href="attributions.html">Attributions</a></p>
   </footer>
 
